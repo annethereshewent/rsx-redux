@@ -1121,6 +1121,7 @@ impl Renderer {
         {
             encoder.endEncoding();
             command_buffer.commit();
+            command_buffer.waitUntilCompleted();
         }
 
         if let Some(drawable) = &drawable {
@@ -1203,6 +1204,7 @@ impl Renderer {
                     draw_encoder.endEncoding();
                     command_buffer.presentDrawable(drawable.as_ref());
                     command_buffer.commit();
+                    command_buffer.waitUntilCompleted();
                 }
             }
         }
