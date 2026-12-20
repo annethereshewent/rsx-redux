@@ -96,6 +96,9 @@ mod ffi {
 
         #[swift_bridge(swift_name = "loadBiosBytes")]
         fn load_bios_bytes(&mut self, bios_bytes: &[u8]);
+
+        #[swift_bridge(swift_name = "updateLayer")]
+        fn update_layer(&mut self, metal_layer_ptr: *mut c_void);
     }
 }
 
@@ -126,6 +129,14 @@ impl PsxMacIOSEmulator {
     pub fn load_bios(&mut self, bios_path: &str) {
         let bios_bytes = fs::read(bios_path).unwrap();
         self.cpu.bus.load_bios(bios_bytes);
+    }
+
+    pub fn update_layer(&mut self, metal_layer_ptr: *mut c_void) {
+        let metal_layer: Retained<CAMetalLayer> = unsafe {
+            Retained::retain(metal_layer_ptr as *mut CAMetalLayer)
+                .expect("Couldn't retain CAMetalLayer!")
+        };
+        self.renderer.metal_layer = metal_layer;
     }
 
     pub fn load_bios_bytes(&mut self, bios_bytes: &[u8]) {
