@@ -99,6 +99,9 @@ mod ffi {
 
         #[swift_bridge(swift_name = "updateLayer")]
         fn update_layer(&mut self, metal_layer_ptr: *mut c_void);
+
+        #[swift_bridge(swift_name = "getMemoryBytesForState")]
+        fn get_memory_bytes_for_state(&self) -> Option<Vec<u8>>;
     }
 }
 
@@ -248,6 +251,10 @@ impl PsxMacIOSEmulator {
             .peripherals
             .memory_card
             .set_memory_bytes(bytes.to_vec());
+    }
+
+    pub fn get_memory_bytes_for_state(&self) -> Option<Vec<u8>> {
+        self.cpu.bus.peripherals.memory_card.get_memory_bytes()
     }
 
     pub fn get_memory_bytes(&mut self) -> Option<Vec<u8>> {
